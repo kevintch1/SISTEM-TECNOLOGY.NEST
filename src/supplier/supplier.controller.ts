@@ -7,6 +7,7 @@ import {
   Param,
   Delete,
   ParseIntPipe,
+  UseGuards,
 } from '@nestjs/common';
 
 import { ApiTags, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
@@ -14,12 +15,18 @@ import { ApiTags, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 import { SupplierService } from './supplier.service.js';
 import { CreateSupplierDto } from './dto/create-supplier.dto.js';
 import { UpdateSupplierDto } from './dto/update-supplier.dto.js';
+import { UserRole } from '../generated/prisma/client.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
 
 @ApiTags('Suppliers')
 @Controller('suppliers')
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class SupplierController {
   constructor(private readonly supplierService: SupplierService) {}
 
+  @Roles(UserRole.ADMIN)
   @Post()
   @ApiOperation({ summary: 'Registrar un proveedor' })
   @ApiResponse({ status: 201, description: 'Proveedor creado correctamente' })
@@ -28,6 +35,7 @@ export class SupplierController {
     return this.supplierService.create(createSupplierDto);
   }
 
+  @Roles(UserRole.ADMIN, UserRole.CAJERO)
   @Get()
   @ApiOperation({ summary: 'Consultar todos los proveedores' })
   @ApiResponse({
@@ -38,6 +46,7 @@ export class SupplierController {
     return this.supplierService.findAll();
   }
 
+  @Roles(UserRole.ADMIN, UserRole.CAJERO)
   @Get(':id')
   @ApiOperation({ summary: 'Consultar un proveedor por su identificador' })
   @ApiParam({
@@ -54,6 +63,7 @@ export class SupplierController {
     return this.supplierService.findOne(id);
   }
 
+  @Roles(UserRole.ADMIN)
   @Patch(':id')
   @ApiOperation({ summary: 'Actualizar un proveedor' })
   @ApiParam({
@@ -73,6 +83,7 @@ export class SupplierController {
     return this.supplierService.update(id, updateSupplierDto);
   }
 
+  @Roles(UserRole.ADMIN)
   @Delete(':id')
   @ApiOperation({ summary: 'Eliminar un proveedor' })
   @ApiParam({

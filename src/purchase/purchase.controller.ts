@@ -7,6 +7,7 @@ import {
   Param,
   Delete,
   ParseIntPipe,
+  UseGuards,
 } from '@nestjs/common';
 
 import { ApiTags, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
@@ -14,12 +15,18 @@ import { ApiTags, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 import { PurchaseService } from './purchase.service.js';
 import { CreatePurchaseDto } from './dto/create-purchase.dto.js';
 import { UpdatePurchaseDto } from './dto/update-purchase.dto.js';
+import { UserRole } from '../generated/prisma/client.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
 
 @ApiTags('Purchases')
 @Controller('purchase')
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class PurchaseController {
   constructor(private readonly purchaseService: PurchaseService) {}
 
+  @Roles(UserRole.ADMIN, UserRole.CAJERO)
   @Post()
   @ApiOperation({ summary: 'Registrar una compra' })
   @ApiResponse({ status: 201, description: 'Compra creada correctamente' })
@@ -28,42 +35,45 @@ export class PurchaseController {
     return this.purchaseService.create(createPurchaseDto);
   }
 
+  @Roles(UserRole.ADMIN, UserRole.CAJERO)
   @Get()
-  @ApiOperation({ summary: 'Consultar todos los proveedores' })
+  @ApiOperation({ summary: 'Consultar todas las compras' })
   @ApiResponse({
     status: 200,
-    description: 'Lista de proveedores obtenida correctamente',
+    description: 'Lista de compras obtenida correctamente',
   })
   findAll() {
     return this.purchaseService.findAll();
   }
 
+  @Roles(UserRole.ADMIN, UserRole.CAJERO)
   @Get(':id')
-  @ApiOperation({ summary: 'Consultar un proveedor por su identificador' })
+  @ApiOperation({ summary: 'Consultar una compra por su identificador' })
   @ApiParam({
     name: 'id',
-    description: 'Identificador numérico del proveedor',
+    description: 'Identificador numérico de la compra',
     example: 1,
   })
   @ApiResponse({
     status: 200,
-    description: 'Proveedor consultado correctamente',
+    description: 'Compra consultada correctamente',
   })
   @ApiResponse({ status: 400, description: 'Identificador inválido' })
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.purchaseService.findOne(id);
   }
 
+  @Roles(UserRole.ADMIN)
   @Patch(':id')
-  @ApiOperation({ summary: 'Actualizar un proveedor' })
+  @ApiOperation({ summary: 'Actualizar una compra' })
   @ApiParam({
     name: 'id',
-    description: 'Identificador numérico del proveedor',
+    description: 'Identificador numérico de la compra',
     example: 1,
   })
   @ApiResponse({
     status: 200,
-    description: 'Proveedor actualizado correctamente',
+    description: 'Compra actualizada correctamente',
   })
   @ApiResponse({ status: 400, description: 'Datos o identificador inválidos' })
   update(
@@ -73,16 +83,17 @@ export class PurchaseController {
     return this.purchaseService.update(id, updatePurchaseDto);
   }
 
+  @Roles(UserRole.ADMIN)
   @Delete(':id')
-  @ApiOperation({ summary: 'Eliminar un proveedor' })
+  @ApiOperation({ summary: 'Eliminar una compra' })
   @ApiParam({
     name: 'id',
-    description: 'Identificador numérico del proveedor',
+    description: 'Identificador numérico de la compra',
     example: 1,
   })
   @ApiResponse({
     status: 200,
-    description: 'Proveedor eliminado correctamente',
+    description: 'Compra eliminada correctamente',
   })
   @ApiResponse({ status: 400, description: 'Identificador inválido' })
   remove(@Param('id', ParseIntPipe) id: number) {
