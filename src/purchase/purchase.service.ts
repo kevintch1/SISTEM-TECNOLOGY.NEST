@@ -1,18 +1,24 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreatePurchaseDto } from './dto/create-purchase.dto.js';
 import { UpdatePurchaseDto } from './dto/update-purchase.dto.js';
+import { SupplierService } from '../supplier/supplier.service.js';
 
 @Injectable()
 export class PurchaseService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly supplierService: SupplierService,
+  ) {}
 
-  create(createPurchaseDto: CreatePurchaseDto) {
-    return this.prisma.purchase.create({
-      data: createPurchaseDto,
-    });
+  async create(createPurchaseDto: CreatePurchaseDto) {
+    const proveedor = await this.supplierService.findOne(
+      createPurchaseDto.supplierId,
+    );
+    if (!proveedor) throw new NotFoundException('El proveedor no existe');
+
+    return this.prisma.purchase.create({ data: createPurchaseDto });
   }
-
   findAll() {
     return this.prisma.purchase.findMany({
       where: { deletedAt: null },
