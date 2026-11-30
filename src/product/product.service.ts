@@ -2,15 +2,18 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { CategoryService } from '../category/category.service.js';
 @Injectable()
 export class ProductService {
 
-  constructor(private readonly prisma: PrismaService) { }
+  constructor(private readonly prisma: PrismaService,
+    private readonly categoryService: CategoryService
+  ) { }
 
-  create(data: CreateProductDto) {
-    return this.prisma.product.create({
-      data
-    });
+  async create(data: CreateProductDto) {
+    const categoria = await this.categoryService.findOne(data.categoryId);
+    if (!categoria) throw new NotFoundException('La categoría no existe');
+    return this.prisma.product.create({ data });
   }
   findAll() {
     return this.prisma.product.findMany({
