@@ -7,12 +7,19 @@ import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateSaleDetailDto } from './dto/create-sale-detail.dto.js';
 import { UpdateSaleDetailDto } from './dto/update-sale-detail.dto.js';
+import { SalesService } from '../sales/sales.service.js';
+import { ProductService } from '../product/product.service.js';
+
 
 @Injectable()
 export class SaleDetailsService {
-  constructor(private readonly prisma: PrismaService) {}
-
+  constructor(private readonly prisma: PrismaService,
+    private readonly saleService: SalesService, private readonly productservice: ProductService
+  ) { }
   async create(createSaleDetailDto: CreateSaleDetailDto) {
+    await this.saleService.findOne(createSaleDetailDto.saleId);
+    await this.productservice.findOne(createSaleDetailDto.productId);
+
     try {
       return await this.prisma.saleDetail.create({ data: createSaleDetailDto });
     } catch (error) {
