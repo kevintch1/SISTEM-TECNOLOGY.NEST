@@ -7,5 +7,6 @@ import { AuthModule } from '../auth/auth.module.js';
   imports: [AuthModule],
   controllers: [PurchaseController],
   providers: [PurchaseService],
+  exports: [PurchaseModule],
 })
 export class PurchaseModule {}
