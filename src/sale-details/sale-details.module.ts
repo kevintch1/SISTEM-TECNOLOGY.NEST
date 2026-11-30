@@ -7,5 +7,6 @@ import { SaleDetailsService } from './sale-details.service.js';
   imports: [AuthModule],
   controllers: [SaleDetailsController],
   providers: [SaleDetailsService],
+  exports: [SaleDetailsService]
 })
-export class SaleDetailsModule {}
+export class SaleDetailsModule { }
