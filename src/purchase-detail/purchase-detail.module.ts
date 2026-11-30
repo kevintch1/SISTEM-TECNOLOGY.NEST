@@ -5,5 +5,6 @@ import { PurchaseDetailController } from './purchase-detail.controller.js';
 @Module({
   controllers: [PurchaseDetailController],
   providers: [PurchaseDetailService],
+  exports: [PurchaseDetailService]
 })
-export class PurchaseDetailModule {}
+export class PurchaseDetailModule { }
