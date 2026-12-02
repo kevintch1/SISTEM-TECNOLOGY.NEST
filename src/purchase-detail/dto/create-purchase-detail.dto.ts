@@ -1,4 +1,4 @@
-
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
     IsInt,
     IsNumber,
@@ -6,19 +6,39 @@ import {
 } from 'class-validator';
 
 export class CreatePurchaseDetailDto {
-    @IsInt()
-    @IsPositive()
-    quantity!: number;
+  @ApiProperty({
+    description: 'Cantidad de productos comprados',
+    example: 2,
+    minimum: 1,
+  })
+  @IsInt()
+  @IsPositive()
+  quantity!: number;
 
-    @IsNumber()
-    @IsPositive()
-    unitPrice!: number;
+  @ApiProperty({
+    description: 'Precio unitario del producto',
+    example: 150.50,
+    minimum: 0,
+  })
+  @IsNumber()
+  @IsPositive()
+  unitPrice!: number;
 
-    @IsInt()
-    @IsPositive()
-    purchaseId!: number;
+  @ApiProperty({
+    description: 'ID de la compra asociada',
+    example: 1,
+    minimum: 1,
+  })
+  @IsInt()
+  @IsPositive()
+  purchaseId!: number;
 
-    @IsInt()
-    @IsPositive()
-    productId!: number;
+  @ApiProperty({
+    description: 'ID del producto asociado',
+    example: 1,
+    minimum: 1,
+  })
+  @IsInt()
+  @IsPositive()
+  productId!: number;
 }
