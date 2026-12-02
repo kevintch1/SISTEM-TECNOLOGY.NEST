@@ -2,15 +2,22 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreatePurchaseDetailDto } from './dto/create-purchase-detail.dto.js';
 import { UpdatePurchaseDetailDto } from './dto/update-purchase-detail.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { PurchaseService } from '../purchase/purchase.service.js';
+import { ProductService } from '../product/product.service.js';
 
 @Injectable()
 export class PurchaseDetailService {
-  constructor(private readonly prisma: PrismaService) { }
+  constructor(private readonly prisma: PrismaService,
+    private readonly purchaseService: PurchaseService,
+    private readonly productService: ProductService
+  ) { }
 
-  create(data: CreatePurchaseDetailDto) {
-    return this.prisma.purchaseDetail.create({
-      data
-    });
+  async create(data: CreatePurchaseDetailDto) {
+    const compra = await this.purchaseService.findOne(data.purchaseId);
+    if (!compra) throw new NotFoundException('La compra no existe');
+    const producto = await this.productService.findOne(data.productId);
+    if (!producto) throw new NotFoundException('El producto no existe');
+    return this.prisma.purchaseDetail.create({ data });
   }
 
   findAll() {
