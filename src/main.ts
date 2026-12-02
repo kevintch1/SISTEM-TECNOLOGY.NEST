@@ -4,7 +4,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { PrismaExceptionFilter } from './prisma/prisma-exception.filter.js';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { LoggingInterceptor } from './common/logging.interceptor';
+import { LoggingInterceptor } from './common/logging.interceptor.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {});
