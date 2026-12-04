@@ -6,9 +6,10 @@ import {
   Patch,
   Param,
   Delete,
-  ParseIntPipe,
+  BadRequestException,
   UseGuards,
   UseInterceptors,
+  ParseIntPipe,
 } from '@nestjs/common';
 
 import {
@@ -73,7 +74,8 @@ export class SupplierController {
   @ApiOperation({ summary: 'Consultar un proveedor por su identificador' })
   @ApiParam({
     name: 'id',
-    description: 'Identificador numérico del proveedor',
+    type: Number,
+    description: 'Identificador numérico positivo del proveedor',
     example: 1,
   })
   @ApiResponse({
@@ -86,7 +88,20 @@ export class SupplierController {
   })
   @ApiNotFoundResponse({ description: 'Proveedor no encontrado' })
   @ApiResponse({ status: 400, description: 'Identificador inválido' })
-  findOne(@Param('id', ParseIntPipe) id: number) {
+  findOne(
+    @Param(
+      'id',
+      new ParseIntPipe({
+        exceptionFactory: () =>
+          new BadRequestException('Identificador inválido'),
+      }),
+    )
+    id: number,
+  ) {
+    if (id <= 0) {
+      throw new BadRequestException('Identificador inválido');
+    }
+
     return this.supplierService.findOne(id);
   }
 
@@ -95,7 +110,8 @@ export class SupplierController {
   @ApiOperation({ summary: 'Actualizar un proveedor' })
   @ApiParam({
     name: 'id',
-    description: 'Identificador numérico del proveedor',
+    type: Number,
+    description: 'Identificador numérico positivo del proveedor',
     example: 1,
   })
   @ApiResponse({
@@ -109,9 +125,20 @@ export class SupplierController {
   @ApiNotFoundResponse({ description: 'Proveedor no encontrado' })
   @ApiResponse({ status: 400, description: 'Datos o identificador inválidos' })
   update(
-    @Param('id', ParseIntPipe) id: number,
+    @Param(
+      'id',
+      new ParseIntPipe({
+        exceptionFactory: () =>
+          new BadRequestException('Identificador inválido'),
+      }),
+    )
+    id: number,
     @Body() updateSupplierDto: UpdateSupplierDto,
   ) {
+    if (id <= 0) {
+      throw new BadRequestException('Identificador inválido');
+    }
+
     return this.supplierService.update(id, updateSupplierDto);
   }
 
@@ -120,7 +147,8 @@ export class SupplierController {
   @ApiOperation({ summary: 'Eliminar un proveedor' })
   @ApiParam({
     name: 'id',
-    description: 'Identificador numérico del proveedor',
+    type: Number,
+    description: 'Identificador numérico positivo del proveedor',
     example: 1,
   })
   @ApiResponse({
@@ -133,7 +161,20 @@ export class SupplierController {
   })
   @ApiNotFoundResponse({ description: 'Proveedor no encontrado' })
   @ApiResponse({ status: 400, description: 'Identificador inválido' })
-  remove(@Param('id', ParseIntPipe) id: number) {
+  remove(
+    @Param(
+      'id',
+      new ParseIntPipe({
+        exceptionFactory: () =>
+          new BadRequestException('Identificador inválido'),
+      }),
+    )
+    id: number,
+  ) {
+    if (id <= 0) {
+      throw new BadRequestException('Identificador inválido');
+    }
+
     return this.supplierService.remove(id);
   }
 }
