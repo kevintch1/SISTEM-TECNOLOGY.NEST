@@ -8,9 +8,19 @@ import {
   Delete,
   ParseIntPipe,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 
-import { ApiTags, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiParam,
+  ApiResponse,
+  ApiBearerAuth,
+  ApiUnauthorizedResponse,
+  ApiForbiddenResponse,
+  ApiNotFoundResponse,
+} from '@nestjs/swagger';
 
 import { SupplierService } from './supplier.service.js';
 import { CreateSupplierDto } from './dto/create-supplier.dto.js';
@@ -19,10 +29,14 @@ import { UserRole } from '../generated/prisma/client.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { SupplierEntryInterceptor } from './interceptors/supplier-entry.interceptor.js';
+import { SupplierResponseInterceptor } from './interceptors/supplier-response.interceptor.js';
 
 @ApiTags('Suppliers')
+@ApiBearerAuth()
 @Controller('suppliers')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@UseInterceptors(SupplierEntryInterceptor, SupplierResponseInterceptor)
 export class SupplierController {
   constructor(private readonly supplierService: SupplierService) {}
 
@@ -31,6 +45,10 @@ export class SupplierController {
   @ApiOperation({ summary: 'Registrar un proveedor' })
   @ApiResponse({ status: 201, description: 'Proveedor creado correctamente' })
   @ApiResponse({ status: 400, description: 'Datos de entrada inválidos' })
+  @ApiUnauthorizedResponse({ description: 'Token no proporcionado o inválido' })
+  @ApiForbiddenResponse({
+    description: 'No tienes permisos para realizar esta operación',
+  })
   create(@Body() createSupplierDto: CreateSupplierDto) {
     return this.supplierService.create(createSupplierDto);
   }
@@ -41,6 +59,10 @@ export class SupplierController {
   @ApiResponse({
     status: 200,
     description: 'Lista de proveedores obtenida correctamente',
+  })
+  @ApiUnauthorizedResponse({ description: 'Token no proporcionado o inválido' })
+  @ApiForbiddenResponse({
+    description: 'No tienes permisos para realizar esta operación',
   })
   findAll() {
     return this.supplierService.findAll();
@@ -58,6 +80,11 @@ export class SupplierController {
     status: 200,
     description: 'Proveedor consultado correctamente',
   })
+  @ApiUnauthorizedResponse({ description: 'Token no proporcionado o inválido' })
+  @ApiForbiddenResponse({
+    description: 'No tienes permisos para realizar esta operación',
+  })
+  @ApiNotFoundResponse({ description: 'Proveedor no encontrado' })
   @ApiResponse({ status: 400, description: 'Identificador inválido' })
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.supplierService.findOne(id);
@@ -75,6 +102,11 @@ export class SupplierController {
     status: 200,
     description: 'Proveedor actualizado correctamente',
   })
+  @ApiUnauthorizedResponse({ description: 'Token no proporcionado o inválido' })
+  @ApiForbiddenResponse({
+    description: 'No tienes permisos para realizar esta operación',
+  })
+  @ApiNotFoundResponse({ description: 'Proveedor no encontrado' })
   @ApiResponse({ status: 400, description: 'Datos o identificador inválidos' })
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -95,6 +127,11 @@ export class SupplierController {
     status: 200,
     description: 'Proveedor eliminado correctamente',
   })
+  @ApiUnauthorizedResponse({ description: 'Token no proporcionado o inválido' })
+  @ApiForbiddenResponse({
+    description: 'No tienes permisos para realizar esta operación',
+  })
+  @ApiNotFoundResponse({ description: 'Proveedor no encontrado' })
   @ApiResponse({ status: 400, description: 'Identificador inválido' })
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.supplierService.remove(id);
