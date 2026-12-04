@@ -8,6 +8,7 @@ import {
   Delete,
   ParseIntPipe,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 
 import {
@@ -28,11 +29,14 @@ import { UserRole } from '../generated/prisma/client.js';
 import { Roles } from '../auth/decorators/roles.decorator.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
+import { SupplierEntryInterceptor } from './interceptors/supplier-entry.interceptor.js';
+import { SupplierResponseInterceptor } from './interceptors/supplier-response.interceptor.js';
 
 @ApiTags('Suppliers')
 @ApiBearerAuth()
 @Controller('suppliers')
 @UseGuards(JwtAuthGuard, RolesGuard)
+@UseInterceptors(SupplierEntryInterceptor, SupplierResponseInterceptor)
 export class SupplierController {
   constructor(private readonly supplierService: SupplierService) {}
 

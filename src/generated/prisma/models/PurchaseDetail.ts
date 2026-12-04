@@ -232,8 +232,8 @@ export type PurchaseDetailWhereInput = {
   unitPrice?: Prisma.DecimalFilter<"PurchaseDetail"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseId?: Prisma.IntFilter<"PurchaseDetail"> | number
   productId?: Prisma.IntFilter<"PurchaseDetail"> | number
-  purchase?: Prisma.XOR<Prisma.PurchaseScalarRelationFilter, Prisma.PurchaseWhereInput>
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
+  purchase?: Prisma.XOR<Prisma.PurchaseScalarRelationFilter, Prisma.PurchaseWhereInput>
 }
 
 export type PurchaseDetailOrderByWithRelationInput = {
@@ -242,8 +242,8 @@ export type PurchaseDetailOrderByWithRelationInput = {
   unitPrice?: Prisma.SortOrder
   purchaseId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
-  purchase?: Prisma.PurchaseOrderByWithRelationInput
   product?: Prisma.ProductOrderByWithRelationInput
+  purchase?: Prisma.PurchaseOrderByWithRelationInput
 }
 
 export type PurchaseDetailWhereUniqueInput = Prisma.AtLeast<{
@@ -255,8 +255,8 @@ export type PurchaseDetailWhereUniqueInput = Prisma.AtLeast<{
   unitPrice?: Prisma.DecimalFilter<"PurchaseDetail"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   purchaseId?: Prisma.IntFilter<"PurchaseDetail"> | number
   productId?: Prisma.IntFilter<"PurchaseDetail"> | number
-  purchase?: Prisma.XOR<Prisma.PurchaseScalarRelationFilter, Prisma.PurchaseWhereInput>
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
+  purchase?: Prisma.XOR<Prisma.PurchaseScalarRelationFilter, Prisma.PurchaseWhereInput>
 }, "id">
 
 export type PurchaseDetailOrderByWithAggregationInput = {
@@ -286,8 +286,8 @@ export type PurchaseDetailScalarWhereWithAggregatesInput = {
 export type PurchaseDetailCreateInput = {
   quantity: number
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  purchase: Prisma.PurchaseCreateNestedOneWithoutDetailsInput
   product: Prisma.ProductCreateNestedOneWithoutPurchaseDetailsInput
+  purchase: Prisma.PurchaseCreateNestedOneWithoutDetailsInput
 }
 
 export type PurchaseDetailUncheckedCreateInput = {
@@ -301,8 +301,8 @@ export type PurchaseDetailUncheckedCreateInput = {
 export type PurchaseDetailUpdateInput = {
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  purchase?: Prisma.PurchaseUpdateOneRequiredWithoutDetailsNestedInput
   product?: Prisma.ProductUpdateOneRequiredWithoutPurchaseDetailsNestedInput
+  purchase?: Prisma.PurchaseUpdateOneRequiredWithoutDetailsNestedInput
 }
 
 export type PurchaseDetailUncheckedUpdateInput = {
@@ -619,8 +619,8 @@ export type PurchaseDetailSelect<ExtArgs extends runtime.Types.Extensions.Intern
   unitPrice?: boolean
   purchaseId?: boolean
   productId?: boolean
-  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseDetail"]>
 
 export type PurchaseDetailSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -629,8 +629,8 @@ export type PurchaseDetailSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   unitPrice?: boolean
   purchaseId?: boolean
   productId?: boolean
-  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseDetail"]>
 
 export type PurchaseDetailSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -639,8 +639,8 @@ export type PurchaseDetailSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   unitPrice?: boolean
   purchaseId?: boolean
   productId?: boolean
-  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseDetail"]>
 
 export type PurchaseDetailSelectScalar = {
@@ -653,23 +653,23 @@ export type PurchaseDetailSelectScalar = {
 
 export type PurchaseDetailOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "quantity" | "unitPrice" | "purchaseId" | "productId", ExtArgs["result"]["purchaseDetail"]>
 export type PurchaseDetailInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
 }
 export type PurchaseDetailIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
 }
 export type PurchaseDetailIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  purchase?: boolean | Prisma.PurchaseDefaultArgs<ExtArgs>
 }
 
 export type $PurchaseDetailPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PurchaseDetail"
   objects: {
-    purchase: Prisma.$PurchasePayload<ExtArgs>
     product: Prisma.$ProductPayload<ExtArgs>
+    purchase: Prisma.$PurchasePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1071,8 +1071,8 @@ readonly fields: PurchaseDetailFieldRefs;
  */
 export interface Prisma__PurchaseDetailClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  purchase<T extends Prisma.PurchaseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseDefaultArgs<ExtArgs>>): Prisma.Prisma__PurchaseClient<runtime.Types.Result.GetResult<Prisma.$PurchasePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  purchase<T extends Prisma.PurchaseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseDefaultArgs<ExtArgs>>): Prisma.Prisma__PurchaseClient<runtime.Types.Result.GetResult<Prisma.$PurchasePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

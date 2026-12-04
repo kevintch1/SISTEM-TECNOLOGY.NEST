@@ -121,8 +121,8 @@ export type SupplierScalarFieldEnum = (typeof SupplierScalarFieldEnum)[keyof typ
 export const PurchaseScalarFieldEnum = {
   id: 'id',
   date: 'date',
-  deletedAt: 'deletedAt',
-  supplierId: 'supplierId'
+  supplierId: 'supplierId',
+  deletedAt: 'deletedAt'
 } as const
 
 export type PurchaseScalarFieldEnum = (typeof PurchaseScalarFieldEnum)[keyof typeof PurchaseScalarFieldEnum]
@@ -161,7 +161,8 @@ export const SaleScalarFieldEnum = {
   id: 'id',
   date: 'date',
   clientId: 'clientId',
-  employeeId: 'employeeId'
+  employeeId: 'employeeId',
+  deletedAt: 'deletedAt'
 } as const
 
 export type SaleScalarFieldEnum = (typeof SaleScalarFieldEnum)[keyof typeof SaleScalarFieldEnum]

@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -38,15 +33,13 @@ model Category {
 }
 
 model Product {
-  id          Int     @id @default(autoincrement())
-  name        String
-  description String?
-  price       Decimal
-  stock       Int     @default(0)
-
-  category   Category @relation(fields: [categoryId], references: [id])
-  categoryId Int      @map("category_id")
-
+  id              Int              @id @default(autoincrement())
+  name            String
+  description     String?
+  price           Decimal
+  stock           Int              @default(0)
+  categoryId      Int              @map("category_id")
+  category        Category         @relation(fields: [categoryId], references: [id])
   purchaseDetails PurchaseDetail[]
   saleDetails     SaleDetail[]
 
@@ -63,26 +56,24 @@ model Supplier {
 }
 
 model Purchase {
-  id   Int      @id @default(autoincrement())
-  date DateTime @default(now())
-
-  supplier   Supplier @relation(fields: [supplierId], references: [id])
-  supplierId Int      @map("supplier_id")
-
-  details PurchaseDetail[]
+  id         Int              @id @default(autoincrement())
+  date       DateTime         @default(now())
+  supplierId Int              @map("supplier_id")
+  deletedAt DateTime?         @map("deleted_at")
+  details    PurchaseDetail[]
+  supplier   Supplier         @relation(fields: [supplierId], references: [id])
 
   @@map("purchases")
 }
 
 model PurchaseDetail {
-  id        Int     @id @default(autoincrement())
-  quantity  Int
-  unitPrice Decimal @map("unit_price")
-
-  purchase   Purchase @relation(fields: [purchaseId], references: [id])
+  id         Int      @id @default(autoincrement())
+  quantity   Int
+  unitPrice  Decimal  @map("unit_price")
   purchaseId Int      @map("purchase_id")
-  product    Product  @relation(fields: [productId], references: [id])
   productId  Int      @map("product_id")
+  product    Product  @relation(fields: [productId], references: [id])
+  purchase   Purchase @relation(fields: [purchaseId], references: [id])
 
   @@map("purchase_details")
 }
@@ -106,15 +97,14 @@ model Employee {
 }
 
 model Sale {
-  id   Int      @id @default(autoincrement())
-  date DateTime @default(now())
-
-  client     Client   @relation(fields: [clientId], references: [id])
-  clientId   Int      @map("client_id")
-  employee   Employee @relation(fields: [employeeId], references: [id])
-  employeeId Int      @map("employee_id")
-
-  details SaleDetail[]
+  id         Int          @id @default(autoincrement())
+  date       DateTime     @default(now())
+  clientId   Int          @map("client_id")
+  employeeId Int          @map("employee_id")
+  deletedAt DateTime?     @map("deleted_at")
+  details    SaleDetail[]
+  client     Client       @relation(fields: [clientId], references: [id])
+  employee   Employee     @relation(fields: [employeeId], references: [id])
 
   @@map("sales")
 }
@@ -123,11 +113,10 @@ model SaleDetail {
   id        Int     @id @default(autoincrement())
   quantity  Int
   unitPrice Decimal @map("unit_price")
-
-  sale      Sale    @relation(fields: [saleId], references: [id])
   saleId    Int     @map("sale_id")
-  product   Product @relation(fields: [productId], references: [id])
   productId Int     @map("product_id")
+  product   Product @relation(fields: [productId], references: [id])
+  sale      Sale    @relation(fields: [saleId], references: [id])
 
   @@map("sale_details")
 }

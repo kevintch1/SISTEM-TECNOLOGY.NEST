@@ -39,22 +39,22 @@ export type PurchaseSumAggregateOutputType = {
 export type PurchaseMinAggregateOutputType = {
   id: number | null
   date: Date | null
-  deletedAt: Date | null
   supplierId: number | null
+  deletedAt: Date | null
 }
 
 export type PurchaseMaxAggregateOutputType = {
   id: number | null
   date: Date | null
-  deletedAt: Date | null
   supplierId: number | null
+  deletedAt: Date | null
 }
 
 export type PurchaseCountAggregateOutputType = {
   id: number
   date: number
-  deletedAt: number
   supplierId: number
+  deletedAt: number
   _all: number
 }
 
@@ -72,22 +72,22 @@ export type PurchaseSumAggregateInputType = {
 export type PurchaseMinAggregateInputType = {
   id?: true
   date?: true
-  deletedAt?: true
   supplierId?: true
+  deletedAt?: true
 }
 
 export type PurchaseMaxAggregateInputType = {
   id?: true
   date?: true
-  deletedAt?: true
   supplierId?: true
+  deletedAt?: true
 }
 
 export type PurchaseCountAggregateInputType = {
   id?: true
   date?: true
-  deletedAt?: true
   supplierId?: true
+  deletedAt?: true
   _all?: true
 }
 
@@ -180,8 +180,8 @@ export type PurchaseGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 export type PurchaseGroupByOutputType = {
   id: number
   date: Date
-  deletedAt: Date | null
   supplierId: number
+  deletedAt: Date | null
   _count: PurchaseCountAggregateOutputType | null
   _avg: PurchaseAvgAggregateOutputType | null
   _sum: PurchaseSumAggregateOutputType | null
@@ -210,19 +210,19 @@ export type PurchaseWhereInput = {
   NOT?: Prisma.PurchaseWhereInput | Prisma.PurchaseWhereInput[]
   id?: Prisma.IntFilter<"Purchase"> | number
   date?: Prisma.DateTimeFilter<"Purchase"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableFilter<"Purchase"> | Date | string | null
   supplierId?: Prisma.IntFilter<"Purchase"> | number
-  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
+  deletedAt?: Prisma.DateTimeNullableFilter<"Purchase"> | Date | string | null
   details?: Prisma.PurchaseDetailListRelationFilter
+  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
 }
 
 export type PurchaseOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   date?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   supplierId?: Prisma.SortOrder
-  supplier?: Prisma.SupplierOrderByWithRelationInput
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   details?: Prisma.PurchaseDetailOrderByRelationAggregateInput
+  supplier?: Prisma.SupplierOrderByWithRelationInput
 }
 
 export type PurchaseWhereUniqueInput = Prisma.AtLeast<{
@@ -231,17 +231,17 @@ export type PurchaseWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.PurchaseWhereInput[]
   NOT?: Prisma.PurchaseWhereInput | Prisma.PurchaseWhereInput[]
   date?: Prisma.DateTimeFilter<"Purchase"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableFilter<"Purchase"> | Date | string | null
   supplierId?: Prisma.IntFilter<"Purchase"> | number
-  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
+  deletedAt?: Prisma.DateTimeNullableFilter<"Purchase"> | Date | string | null
   details?: Prisma.PurchaseDetailListRelationFilter
+  supplier?: Prisma.XOR<Prisma.SupplierScalarRelationFilter, Prisma.SupplierWhereInput>
 }, "id">
 
 export type PurchaseOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   date?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   supplierId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PurchaseCountOrderByAggregateInput
   _avg?: Prisma.PurchaseAvgOrderByAggregateInput
   _max?: Prisma.PurchaseMaxOrderByAggregateInput
@@ -255,45 +255,45 @@ export type PurchaseScalarWhereWithAggregatesInput = {
   NOT?: Prisma.PurchaseScalarWhereWithAggregatesInput | Prisma.PurchaseScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Purchase"> | number
   date?: Prisma.DateTimeWithAggregatesFilter<"Purchase"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Purchase"> | Date | string | null
   supplierId?: Prisma.IntWithAggregatesFilter<"Purchase"> | number
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Purchase"> | Date | string | null
 }
 
 export type PurchaseCreateInput = {
   date?: Date | string
   deletedAt?: Date | string | null
-  supplier: Prisma.SupplierCreateNestedOneWithoutPurchasesInput
   details?: Prisma.PurchaseDetailCreateNestedManyWithoutPurchaseInput
+  supplier: Prisma.SupplierCreateNestedOneWithoutPurchasesInput
 }
 
 export type PurchaseUncheckedCreateInput = {
   id?: number
   date?: Date | string
-  deletedAt?: Date | string | null
   supplierId: number
+  deletedAt?: Date | string | null
   details?: Prisma.PurchaseDetailUncheckedCreateNestedManyWithoutPurchaseInput
 }
 
 export type PurchaseUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchasesNestedInput
   details?: Prisma.PurchaseDetailUpdateManyWithoutPurchaseNestedInput
+  supplier?: Prisma.SupplierUpdateOneRequiredWithoutPurchasesNestedInput
 }
 
 export type PurchaseUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supplierId?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.PurchaseDetailUncheckedUpdateManyWithoutPurchaseNestedInput
 }
 
 export type PurchaseCreateManyInput = {
   id?: number
   date?: Date | string
-  deletedAt?: Date | string | null
   supplierId: number
+  deletedAt?: Date | string | null
 }
 
 export type PurchaseUpdateManyMutationInput = {
@@ -304,8 +304,8 @@ export type PurchaseUpdateManyMutationInput = {
 export type PurchaseUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supplierId?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PurchaseListRelationFilter = {
@@ -321,8 +321,8 @@ export type PurchaseOrderByRelationAggregateInput = {
 export type PurchaseCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   date?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type PurchaseAvgOrderByAggregateInput = {
@@ -333,15 +333,15 @@ export type PurchaseAvgOrderByAggregateInput = {
 export type PurchaseMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   date?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type PurchaseMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   date?: Prisma.SortOrder
-  deletedAt?: Prisma.SortOrder
   supplierId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type PurchaseSumOrderByAggregateInput = {
@@ -463,8 +463,8 @@ export type PurchaseScalarWhereInput = {
   NOT?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
   id?: Prisma.IntFilter<"Purchase"> | number
   date?: Prisma.DateTimeFilter<"Purchase"> | Date | string
-  deletedAt?: Prisma.DateTimeNullableFilter<"Purchase"> | Date | string | null
   supplierId?: Prisma.IntFilter<"Purchase"> | number
+  deletedAt?: Prisma.DateTimeNullableFilter<"Purchase"> | Date | string | null
 }
 
 export type PurchaseCreateWithoutDetailsInput = {
@@ -476,8 +476,8 @@ export type PurchaseCreateWithoutDetailsInput = {
 export type PurchaseUncheckedCreateWithoutDetailsInput = {
   id?: number
   date?: Date | string
-  deletedAt?: Date | string | null
   supplierId: number
+  deletedAt?: Date | string | null
 }
 
 export type PurchaseCreateOrConnectWithoutDetailsInput = {
@@ -505,8 +505,8 @@ export type PurchaseUpdateWithoutDetailsInput = {
 export type PurchaseUncheckedUpdateWithoutDetailsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   supplierId?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PurchaseCreateManySupplierInput = {
@@ -568,40 +568,40 @@ export type PurchaseCountOutputTypeCountDetailsArgs<ExtArgs extends runtime.Type
 export type PurchaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   date?: boolean
-  deletedAt?: boolean
   supplierId?: boolean
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
+  deletedAt?: boolean
   details?: boolean | Prisma.Purchase$detailsArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.PurchaseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchase"]>
 
 export type PurchaseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   date?: boolean
-  deletedAt?: boolean
   supplierId?: boolean
+  deletedAt?: boolean
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchase"]>
 
 export type PurchaseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   date?: boolean
-  deletedAt?: boolean
   supplierId?: boolean
+  deletedAt?: boolean
   supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchase"]>
 
 export type PurchaseSelectScalar = {
   id?: boolean
   date?: boolean
-  deletedAt?: boolean
   supplierId?: boolean
+  deletedAt?: boolean
 }
 
-export type PurchaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "deletedAt" | "supplierId", ExtArgs["result"]["purchase"]>
+export type PurchaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "supplierId" | "deletedAt", ExtArgs["result"]["purchase"]>
 export type PurchaseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   details?: boolean | Prisma.Purchase$detailsArgs<ExtArgs>
+  supplier?: boolean | Prisma.SupplierDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.PurchaseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PurchaseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -614,14 +614,14 @@ export type PurchaseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $PurchasePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Purchase"
   objects: {
-    supplier: Prisma.$SupplierPayload<ExtArgs>
     details: Prisma.$PurchaseDetailPayload<ExtArgs>[]
+    supplier: Prisma.$SupplierPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     date: Date
-    deletedAt: Date | null
     supplierId: number
+    deletedAt: Date | null
   }, ExtArgs["result"]["purchase"]>
   composites: {}
 }
@@ -1016,8 +1016,8 @@ readonly fields: PurchaseFieldRefs;
  */
 export interface Prisma__PurchaseClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   details<T extends Prisma.Purchase$detailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Purchase$detailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseDetailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplier<T extends Prisma.SupplierDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SupplierDefaultArgs<ExtArgs>>): Prisma.Prisma__SupplierClient<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1049,8 +1049,8 @@ export interface Prisma__PurchaseClient<T, Null = never, ExtArgs extends runtime
 export interface PurchaseFieldRefs {
   readonly id: Prisma.FieldRef<"Purchase", 'Int'>
   readonly date: Prisma.FieldRef<"Purchase", 'DateTime'>
-  readonly deletedAt: Prisma.FieldRef<"Purchase", 'DateTime'>
   readonly supplierId: Prisma.FieldRef<"Purchase", 'Int'>
+  readonly deletedAt: Prisma.FieldRef<"Purchase", 'DateTime'>
 }
     
 

@@ -43,6 +43,7 @@ export type SaleMinAggregateOutputType = {
   date: Date | null
   clientId: number | null
   employeeId: number | null
+  deletedAt: Date | null
 }
 
 export type SaleMaxAggregateOutputType = {
@@ -50,6 +51,7 @@ export type SaleMaxAggregateOutputType = {
   date: Date | null
   clientId: number | null
   employeeId: number | null
+  deletedAt: Date | null
 }
 
 export type SaleCountAggregateOutputType = {
@@ -57,6 +59,7 @@ export type SaleCountAggregateOutputType = {
   date: number
   clientId: number
   employeeId: number
+  deletedAt: number
   _all: number
 }
 
@@ -78,6 +81,7 @@ export type SaleMinAggregateInputType = {
   date?: true
   clientId?: true
   employeeId?: true
+  deletedAt?: true
 }
 
 export type SaleMaxAggregateInputType = {
@@ -85,6 +89,7 @@ export type SaleMaxAggregateInputType = {
   date?: true
   clientId?: true
   employeeId?: true
+  deletedAt?: true
 }
 
 export type SaleCountAggregateInputType = {
@@ -92,6 +97,7 @@ export type SaleCountAggregateInputType = {
   date?: true
   clientId?: true
   employeeId?: true
+  deletedAt?: true
   _all?: true
 }
 
@@ -186,6 +192,7 @@ export type SaleGroupByOutputType = {
   date: Date
   clientId: number
   employeeId: number
+  deletedAt: Date | null
   _count: SaleCountAggregateOutputType | null
   _avg: SaleAvgAggregateOutputType | null
   _sum: SaleSumAggregateOutputType | null
@@ -216,9 +223,10 @@ export type SaleWhereInput = {
   date?: Prisma.DateTimeFilter<"Sale"> | Date | string
   clientId?: Prisma.IntFilter<"Sale"> | number
   employeeId?: Prisma.IntFilter<"Sale"> | number
+  deletedAt?: Prisma.DateTimeNullableFilter<"Sale"> | Date | string | null
+  details?: Prisma.SaleDetailListRelationFilter
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   employee?: Prisma.XOR<Prisma.EmployeeScalarRelationFilter, Prisma.EmployeeWhereInput>
-  details?: Prisma.SaleDetailListRelationFilter
 }
 
 export type SaleOrderByWithRelationInput = {
@@ -226,9 +234,10 @@ export type SaleOrderByWithRelationInput = {
   date?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  details?: Prisma.SaleDetailOrderByRelationAggregateInput
   client?: Prisma.ClientOrderByWithRelationInput
   employee?: Prisma.EmployeeOrderByWithRelationInput
-  details?: Prisma.SaleDetailOrderByRelationAggregateInput
 }
 
 export type SaleWhereUniqueInput = Prisma.AtLeast<{
@@ -239,9 +248,10 @@ export type SaleWhereUniqueInput = Prisma.AtLeast<{
   date?: Prisma.DateTimeFilter<"Sale"> | Date | string
   clientId?: Prisma.IntFilter<"Sale"> | number
   employeeId?: Prisma.IntFilter<"Sale"> | number
+  deletedAt?: Prisma.DateTimeNullableFilter<"Sale"> | Date | string | null
+  details?: Prisma.SaleDetailListRelationFilter
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
   employee?: Prisma.XOR<Prisma.EmployeeScalarRelationFilter, Prisma.EmployeeWhereInput>
-  details?: Prisma.SaleDetailListRelationFilter
 }, "id">
 
 export type SaleOrderByWithAggregationInput = {
@@ -249,6 +259,7 @@ export type SaleOrderByWithAggregationInput = {
   date?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.SaleCountOrderByAggregateInput
   _avg?: Prisma.SaleAvgOrderByAggregateInput
   _max?: Prisma.SaleMaxOrderByAggregateInput
@@ -264,13 +275,15 @@ export type SaleScalarWhereWithAggregatesInput = {
   date?: Prisma.DateTimeWithAggregatesFilter<"Sale"> | Date | string
   clientId?: Prisma.IntWithAggregatesFilter<"Sale"> | number
   employeeId?: Prisma.IntWithAggregatesFilter<"Sale"> | number
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Sale"> | Date | string | null
 }
 
 export type SaleCreateInput = {
   date?: Date | string
+  deletedAt?: Date | string | null
+  details?: Prisma.SaleDetailCreateNestedManyWithoutSaleInput
   client: Prisma.ClientCreateNestedOneWithoutSalesInput
   employee: Prisma.EmployeeCreateNestedOneWithoutSalesInput
-  details?: Prisma.SaleDetailCreateNestedManyWithoutSaleInput
 }
 
 export type SaleUncheckedCreateInput = {
@@ -278,14 +291,16 @@ export type SaleUncheckedCreateInput = {
   date?: Date | string
   clientId: number
   employeeId: number
+  deletedAt?: Date | string | null
   details?: Prisma.SaleDetailUncheckedCreateNestedManyWithoutSaleInput
 }
 
 export type SaleUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  details?: Prisma.SaleDetailUpdateManyWithoutSaleNestedInput
   client?: Prisma.ClientUpdateOneRequiredWithoutSalesNestedInput
   employee?: Prisma.EmployeeUpdateOneRequiredWithoutSalesNestedInput
-  details?: Prisma.SaleDetailUpdateManyWithoutSaleNestedInput
 }
 
 export type SaleUncheckedUpdateInput = {
@@ -293,6 +308,7 @@ export type SaleUncheckedUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   employeeId?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.SaleDetailUncheckedUpdateManyWithoutSaleNestedInput
 }
 
@@ -301,10 +317,12 @@ export type SaleCreateManyInput = {
   date?: Date | string
   clientId: number
   employeeId: number
+  deletedAt?: Date | string | null
 }
 
 export type SaleUpdateManyMutationInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleUncheckedUpdateManyInput = {
@@ -312,6 +330,7 @@ export type SaleUncheckedUpdateManyInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   employeeId?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleListRelationFilter = {
@@ -329,6 +348,7 @@ export type SaleCountOrderByAggregateInput = {
   date?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type SaleAvgOrderByAggregateInput = {
@@ -342,6 +362,7 @@ export type SaleMaxOrderByAggregateInput = {
   date?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type SaleMinOrderByAggregateInput = {
@@ -349,6 +370,7 @@ export type SaleMinOrderByAggregateInput = {
   date?: Prisma.SortOrder
   clientId?: Prisma.SortOrder
   employeeId?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
 }
 
 export type SaleSumOrderByAggregateInput = {
@@ -462,14 +484,16 @@ export type SaleUpdateOneRequiredWithoutDetailsNestedInput = {
 
 export type SaleCreateWithoutClientInput = {
   date?: Date | string
-  employee: Prisma.EmployeeCreateNestedOneWithoutSalesInput
+  deletedAt?: Date | string | null
   details?: Prisma.SaleDetailCreateNestedManyWithoutSaleInput
+  employee: Prisma.EmployeeCreateNestedOneWithoutSalesInput
 }
 
 export type SaleUncheckedCreateWithoutClientInput = {
   id?: number
   date?: Date | string
   employeeId: number
+  deletedAt?: Date | string | null
   details?: Prisma.SaleDetailUncheckedCreateNestedManyWithoutSaleInput
 }
 
@@ -507,18 +531,21 @@ export type SaleScalarWhereInput = {
   date?: Prisma.DateTimeFilter<"Sale"> | Date | string
   clientId?: Prisma.IntFilter<"Sale"> | number
   employeeId?: Prisma.IntFilter<"Sale"> | number
+  deletedAt?: Prisma.DateTimeNullableFilter<"Sale"> | Date | string | null
 }
 
 export type SaleCreateWithoutEmployeeInput = {
   date?: Date | string
-  client: Prisma.ClientCreateNestedOneWithoutSalesInput
+  deletedAt?: Date | string | null
   details?: Prisma.SaleDetailCreateNestedManyWithoutSaleInput
+  client: Prisma.ClientCreateNestedOneWithoutSalesInput
 }
 
 export type SaleUncheckedCreateWithoutEmployeeInput = {
   id?: number
   date?: Date | string
   clientId: number
+  deletedAt?: Date | string | null
   details?: Prisma.SaleDetailUncheckedCreateNestedManyWithoutSaleInput
 }
 
@@ -550,6 +577,7 @@ export type SaleUpdateManyWithWhereWithoutEmployeeInput = {
 
 export type SaleCreateWithoutDetailsInput = {
   date?: Date | string
+  deletedAt?: Date | string | null
   client: Prisma.ClientCreateNestedOneWithoutSalesInput
   employee: Prisma.EmployeeCreateNestedOneWithoutSalesInput
 }
@@ -559,6 +587,7 @@ export type SaleUncheckedCreateWithoutDetailsInput = {
   date?: Date | string
   clientId: number
   employeeId: number
+  deletedAt?: Date | string | null
 }
 
 export type SaleCreateOrConnectWithoutDetailsInput = {
@@ -579,6 +608,7 @@ export type SaleUpdateToOneWithWhereWithoutDetailsInput = {
 
 export type SaleUpdateWithoutDetailsInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   client?: Prisma.ClientUpdateOneRequiredWithoutSalesNestedInput
   employee?: Prisma.EmployeeUpdateOneRequiredWithoutSalesNestedInput
 }
@@ -588,24 +618,28 @@ export type SaleUncheckedUpdateWithoutDetailsInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
   employeeId?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleCreateManyClientInput = {
   id?: number
   date?: Date | string
   employeeId: number
+  deletedAt?: Date | string | null
 }
 
 export type SaleUpdateWithoutClientInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  employee?: Prisma.EmployeeUpdateOneRequiredWithoutSalesNestedInput
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.SaleDetailUpdateManyWithoutSaleNestedInput
+  employee?: Prisma.EmployeeUpdateOneRequiredWithoutSalesNestedInput
 }
 
 export type SaleUncheckedUpdateWithoutClientInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeId?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.SaleDetailUncheckedUpdateManyWithoutSaleNestedInput
 }
 
@@ -613,24 +647,28 @@ export type SaleUncheckedUpdateManyWithoutClientInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeId?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type SaleCreateManyEmployeeInput = {
   id?: number
   date?: Date | string
   clientId: number
+  deletedAt?: Date | string | null
 }
 
 export type SaleUpdateWithoutEmployeeInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  client?: Prisma.ClientUpdateOneRequiredWithoutSalesNestedInput
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.SaleDetailUpdateManyWithoutSaleNestedInput
+  client?: Prisma.ClientUpdateOneRequiredWithoutSalesNestedInput
 }
 
 export type SaleUncheckedUpdateWithoutEmployeeInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   details?: Prisma.SaleDetailUncheckedUpdateManyWithoutSaleNestedInput
 }
 
@@ -638,6 +676,7 @@ export type SaleUncheckedUpdateManyWithoutEmployeeInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   clientId?: Prisma.IntFieldUpdateOperationsInput | number
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -676,9 +715,10 @@ export type SaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   date?: boolean
   clientId?: boolean
   employeeId?: boolean
+  deletedAt?: boolean
+  details?: boolean | Prisma.Sale$detailsArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
-  details?: boolean | Prisma.Sale$detailsArgs<ExtArgs>
   _count?: boolean | Prisma.SaleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sale"]>
 
@@ -687,6 +727,7 @@ export type SaleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   date?: boolean
   clientId?: boolean
   employeeId?: boolean
+  deletedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sale"]>
@@ -696,6 +737,7 @@ export type SaleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   date?: boolean
   clientId?: boolean
   employeeId?: boolean
+  deletedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sale"]>
@@ -705,13 +747,14 @@ export type SaleSelectScalar = {
   date?: boolean
   clientId?: boolean
   employeeId?: boolean
+  deletedAt?: boolean
 }
 
-export type SaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "clientId" | "employeeId", ExtArgs["result"]["sale"]>
+export type SaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "clientId" | "employeeId" | "deletedAt", ExtArgs["result"]["sale"]>
 export type SaleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  details?: boolean | Prisma.Sale$detailsArgs<ExtArgs>
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
-  details?: boolean | Prisma.Sale$detailsArgs<ExtArgs>
   _count?: boolean | Prisma.SaleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SaleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -726,15 +769,16 @@ export type SaleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $SalePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Sale"
   objects: {
+    details: Prisma.$SaleDetailPayload<ExtArgs>[]
     client: Prisma.$ClientPayload<ExtArgs>
     employee: Prisma.$EmployeePayload<ExtArgs>
-    details: Prisma.$SaleDetailPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     date: Date
     clientId: number
     employeeId: number
+    deletedAt: Date | null
   }, ExtArgs["result"]["sale"]>
   composites: {}
 }
@@ -1129,9 +1173,9 @@ readonly fields: SaleFieldRefs;
  */
 export interface Prisma__SaleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  details<T extends Prisma.Sale$detailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Sale$detailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SaleDetailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   client<T extends Prisma.ClientDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ClientDefaultArgs<ExtArgs>>): Prisma.Prisma__ClientClient<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   employee<T extends Prisma.EmployeeDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployeeDefaultArgs<ExtArgs>>): Prisma.Prisma__EmployeeClient<runtime.Types.Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  details<T extends Prisma.Sale$detailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Sale$detailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SaleDetailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1165,6 +1209,7 @@ export interface SaleFieldRefs {
   readonly date: Prisma.FieldRef<"Sale", 'DateTime'>
   readonly clientId: Prisma.FieldRef<"Sale", 'Int'>
   readonly employeeId: Prisma.FieldRef<"Sale", 'Int'>
+  readonly deletedAt: Prisma.FieldRef<"Sale", 'DateTime'>
 }
     
 
