@@ -56,7 +56,7 @@ export class SaleDetailsService {
     });
 
     if (!saleDetail) {
-      throw new NotFoundException(`Sale detail ${id} not found`);
+      throw new NotFoundException(`El detalle de venta ${id} no existe`);
     }
 
     return saleDetail;
@@ -96,7 +96,7 @@ export class SaleDetailsService {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === 'P2003') {
         throw new BadRequestException(
-          'The sale detail references a missing sale or product',
+          'El detalle de venta hace referencia a una venta o un producto inexistente',
         );
       }
     }

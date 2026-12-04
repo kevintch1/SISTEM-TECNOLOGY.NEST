@@ -19,28 +19,28 @@ export class SaleDetailsController {
 
   @Post()
   @Roles(UserRole.ADMIN, UserRole.CAJERO)
-  @ApiOperation({ summary: 'create a new sale-detail' })
+  @ApiOperation({ summary: 'Crear un detalle de venta' })
   create(@Body() createSaleDetailDto: CreateSaleDetailDto) {
     return this.saleDetailsService.create(createSaleDetailDto);
   }
 
   @Get()
   @Roles(UserRole.ADMIN, UserRole.CAJERO, UserRole.CLIENTE)
-  @ApiOperation({ summary: 'Retrieve all sale-details' })
+  @ApiOperation({ summary: 'Obtener todos los detalles de venta' })
   findAll() {
     return this.saleDetailsService.findAll();
   }
 
   @Get(':id')
   @Roles(UserRole.ADMIN, UserRole.CAJERO, UserRole.CLIENTE)
-  @ApiOperation({ summary: 'find a sale-detail by id' })
+  @ApiOperation({ summary: 'Buscar un detalle de venta por ID' })
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.saleDetailsService.findOne(id);
   }
 
   @Put(':id')
   @Roles(UserRole.ADMIN, UserRole.CAJERO)
-  @ApiOperation({ summary: 'replace a sale-details' })
+  @ApiOperation({ summary: 'Reemplazar un detalle de venta' })
   replace(
     @Param('id', ParseIntPipe) id: number,
     @Body() createSaleDetailDto: CreateSaleDetailDto,
@@ -50,7 +50,7 @@ export class SaleDetailsController {
 
   @Patch(':id')
   @Roles(UserRole.ADMIN, UserRole.CAJERO)
-  @ApiOperation({ summary: 'update a sale-details' })
+  @ApiOperation({ summary: 'Actualizar un detalle de venta' })
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateSaleDetailDto: UpdateSaleDetailDto,
@@ -60,7 +60,7 @@ export class SaleDetailsController {
 
   @Delete(':id')
   @Roles(UserRole.ADMIN)
-  @ApiOperation({ summary: 'delete a sale-details' })
+  @ApiOperation({ summary: 'Eliminar un detalle de venta' })
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.saleDetailsService.remove(id);
   }
