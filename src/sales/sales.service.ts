@@ -44,7 +44,7 @@ export class SalesService {
     });
 
     if (!sale) {
-      throw new NotFoundException(`Sale ${id} not found`);
+      throw new NotFoundException(`La venta ${id} no existe`);
     }
 
     return sale;
@@ -94,7 +94,7 @@ export class SalesService {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === 'P2003') {
         throw new BadRequestException(
-          'The sale references a missing client or employee, or still has details',
+          'La venta hace referencia a un cliente o empleado inexistente, o aún tiene detalles asociados',
         );
       }
     }

@@ -20,13 +20,13 @@ export class SalesController {
 
   @Post()
   @Roles(UserRole.ADMIN, UserRole.CAJERO)
-  @ApiOperation({ summary: 'Create a new sale' })
+  @ApiOperation({ summary: 'Crear una venta' })
   create(@Body() createSaleDto: CreateSaleDto) {
     return this.salesService.create(createSaleDto);
   }
 
   @Get()
-  @ApiOperation({ summary: 'Retrieve all sales' })
+  @ApiOperation({ summary: 'Obtener todas las ventas' })
   @Roles(UserRole.ADMIN, UserRole.CAJERO, UserRole.CLIENTE)
   findAll() {
     return this.salesService.findAll();
@@ -34,14 +34,14 @@ export class SalesController {
 
   @Get(':id')
   @Roles(UserRole.ADMIN, UserRole.CAJERO, UserRole.CLIENTE)
-  @ApiOperation({ summary: 'Find a sale by ID' })
+  @ApiOperation({ summary: 'Buscar una venta por ID' })
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.salesService.findOne(id);
   }
 
   @Put(':id')
   @Roles(UserRole.ADMIN, UserRole.CAJERO)
-  @ApiOperation({ summary: 'Replace a sale' })
+  @ApiOperation({ summary: 'Reemplazar una venta' })
   replace(
     @Param('id', ParseIntPipe) id: number,
     @Body() replaceSaleDto: ReplaceSaleDto,
@@ -51,7 +51,7 @@ export class SalesController {
 
   @Patch(':id')
   @Roles(UserRole.ADMIN, UserRole.CAJERO)
-  @ApiOperation({ summary: 'Update a sale' })
+  @ApiOperation({ summary: 'Actualizar una venta' })
   update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateSaleDto: UpdateSaleDto,
@@ -61,7 +61,7 @@ export class SalesController {
 
   @Delete(':id')
   @Roles(UserRole.ADMIN)
-  @ApiOperation({ summary: 'Delete a sale' })
+  @ApiOperation({ summary: 'Eliminar una venta' })
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.salesService.remove(id);
   }

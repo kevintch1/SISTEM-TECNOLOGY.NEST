@@ -17,6 +17,24 @@ export class PurchaseDetailService {
     if (!compra) throw new NotFoundException('La compra no existe');
     const producto = await this.productService.findOne(data.productId);
     if (!producto) throw new NotFoundException('El producto no existe');
+
+    const detalleExistente = await this.prisma.purchaseDetail.findFirst({
+      where: {
+        purchaseId: data.purchaseId,
+        productId: data.productId,
+      }
+    })
+
+    if (detalleExistente) {
+      return this.prisma.purchaseDetail.update({
+        where: { id: detalleExistente.id },
+        data: {
+          quantity: {
+            increment: data.quantity
+          },
+        },
+      });
+    }
     return this.prisma.purchaseDetail.create({ data });
   }
 

@@ -21,7 +21,23 @@ export class SaleDetailsService {
     await this.productservice.findOne(createSaleDetailDto.productId);
 
     try {
-      return await this.prisma.saleDetail.create({ data: createSaleDetailDto });
+      return await this.prisma.$transaction(async (transaction) => {
+        const stockUpdate = await transaction.product.updateMany({
+          where: {
+            id: createSaleDetailDto.productId,
+            stock: { gte: createSaleDetailDto.quantity },
+          },
+          data: { stock: { decrement: createSaleDetailDto.quantity } },
+        });
+
+        if (stockUpdate.count === 0) {
+          throw new BadRequestException(
+            'Stock insuficiente para completar la venta',
+          );
+        }
+
+        return transaction.saleDetail.create({ data: createSaleDetailDto });
+      });
     } catch (error) {
       this.handleWriteError(error);
     }
@@ -40,7 +56,7 @@ export class SaleDetailsService {
     });
 
     if (!saleDetail) {
-      throw new NotFoundException(`Sale detail ${id} not found`);
+      throw new NotFoundException(`El detalle de venta ${id} no existe`);
     }
 
     return saleDetail;
@@ -80,7 +96,7 @@ export class SaleDetailsService {
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
       if (error.code === 'P2003') {
         throw new BadRequestException(
-          'The sale detail references a missing sale or product',
+          'El detalle de venta hace referencia a una venta o un producto inexistente',
         );
       }
     }
