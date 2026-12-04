@@ -22,6 +22,11 @@ export class PrismaExceptionFilter implements ExceptionFilter<Prisma.PrismaClien
       case 'P2025':
         httpException = new NotFoundException('Registro no encontrado');
         break;
+      case 'P2003':
+        httpException = new ConflictException(
+          'No se puede eliminar: el registro tiene datos relacionados',
+        );
+        break;
       default:
         throw exception;
     }

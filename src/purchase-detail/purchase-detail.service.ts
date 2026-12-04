@@ -7,10 +7,11 @@ import { ProductService } from '../product/product.service.js';
 
 @Injectable()
 export class PurchaseDetailService {
-  constructor(private readonly prisma: PrismaService,
+  constructor(
+    private readonly prisma: PrismaService,
     private readonly purchaseService: PurchaseService,
-    private readonly productService: ProductService
-  ) { }
+    private readonly productService: ProductService,
+  ) {}
 
   async create(data: CreatePurchaseDetailDto) {
     const compra = await this.purchaseService.findOne(data.purchaseId);
@@ -18,32 +19,32 @@ export class PurchaseDetailService {
     const producto = await this.productService.findOne(data.productId);
     if (!producto) throw new NotFoundException('El producto no existe');
 
-    const detalleExistente = await this.prisma.purchaseDetail.findFirst({
-      where: {
-        purchaseId: data.purchaseId,
-        productId: data.productId,
-      }
-    })
-
-    if (detalleExistente) {
-      return this.prisma.purchaseDetail.update({
-        where: { id: detalleExistente.id },
-        data: {
-          quantity: {
-            increment: data.quantity
-          },
-        },
+    return this.prisma.$transaction(async (tx) => {
+      await tx.product.update({
+        where: { id: data.productId },
+        data: { stock: { increment: data.quantity } },
       });
-    }
-    return this.prisma.purchaseDetail.create({ data });
+
+      const detalleExistente = await tx.purchaseDetail.findFirst({
+        where: { purchaseId: data.purchaseId, productId: data.productId },
+      });
+
+      if (detalleExistente) {
+        return tx.purchaseDetail.update({
+          where: { id: detalleExistente.id },
+          data: { quantity: { increment: data.quantity } },
+        });
+      }
+      return tx.purchaseDetail.create({ data });
+    });
   }
 
   findAll() {
     return this.prisma.purchaseDetail.findMany({
       include: {
         product: true,
-        purchase: true
-      }
+        purchase: true,
+      },
     });
   }
 
@@ -52,8 +53,8 @@ export class PurchaseDetailService {
       where: { id },
       include: {
         product: true,
-        purchase: true
-      }
+        purchase: true,
+      },
     });
 
     if (!detail) {
@@ -66,13 +67,19 @@ export class PurchaseDetailService {
   update(id: number, data: UpdatePurchaseDetailDto) {
     return this.prisma.purchaseDetail.update({
       where: { id },
-      data
+      data,
     });
   }
 
-  remove(id: number) {
-    return this.prisma.purchaseDetail.delete({
-      where: { id }
+  async remove(id: number) {
+    return this.prisma.$transaction(async (tx) => {
+      const detalle = await tx.purchaseDetail.findUnique({ where: { id } });
+      if (!detalle) throw new NotFoundException('Registro no encontrado');
+      await tx.product.update({
+        where: { id: detalle.productId },
+        data: { stock: { decrement: detalle.quantity } },
+      });
+      return tx.purchaseDetail.delete({ where: { id } });
     });
   }
 }

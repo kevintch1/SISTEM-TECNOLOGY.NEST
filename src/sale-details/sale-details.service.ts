@@ -10,12 +10,13 @@ import { UpdateSaleDetailDto } from './dto/update-sale-detail.dto.js';
 import { SalesService } from '../sales/sales.service.js';
 import { ProductService } from '../product/product.service.js';
 
-
 @Injectable()
 export class SaleDetailsService {
-  constructor(private readonly prisma: PrismaService,
-    private readonly saleService: SalesService, private readonly productservice: ProductService
-  ) { }
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly saleService: SalesService,
+    private readonly productservice: ProductService,
+  ) {}
   async create(createSaleDetailDto: CreateSaleDetailDto) {
     await this.saleService.findOne(createSaleDetailDto.saleId);
     await this.productservice.findOne(createSaleDetailDto.productId);
@@ -85,11 +86,16 @@ export class SaleDetailsService {
   }
 
   async remove(id: number) {
-    try {
-      return await this.prisma.saleDetail.delete({ where: { id } });
-    } catch (error) {
-      this.handleWriteError(error);
-    }
+    return this.prisma.$transaction(async (tx) => {
+      const detalle = await tx.saleDetail.findUnique({ where: { id } });
+      if (!detalle)
+        throw new NotFoundException(`El detalle de venta ${id} no existe`);
+      await tx.product.update({
+        where: { id: detalle.productId },
+        data: { stock: { increment: detalle.quantity } },
+      });
+      return tx.saleDetail.delete({ where: { id } });
+    });
   }
 
   private handleWriteError(error: unknown): never {
