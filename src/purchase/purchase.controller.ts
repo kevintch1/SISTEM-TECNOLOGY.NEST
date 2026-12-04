@@ -10,7 +10,16 @@ import {
   UseGuards,
 } from '@nestjs/common';
 
-import { ApiTags, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiParam,
+  ApiResponse,
+  ApiBearerAuth,
+  ApiUnauthorizedResponse,
+  ApiForbiddenResponse,
+  ApiNotFoundResponse,
+} from '@nestjs/swagger';
 
 import { PurchaseService } from './purchase.service.js';
 import { CreatePurchaseDto } from './dto/create-purchase.dto.js';
@@ -21,6 +30,7 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../auth/guards/roles.guard.js';
 
 @ApiTags('Purchases')
+@ApiBearerAuth()
 @Controller('purchase')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class PurchaseController {
@@ -31,6 +41,10 @@ export class PurchaseController {
   @ApiOperation({ summary: 'Registrar una compra' })
   @ApiResponse({ status: 201, description: 'Compra creada correctamente' })
   @ApiResponse({ status: 400, description: 'Datos de entrada inválidos' })
+  @ApiUnauthorizedResponse({ description: 'Token no proporcionado o inválido' })
+  @ApiForbiddenResponse({
+    description: 'No tienes permisos para registrar compras',
+  })
   create(@Body() createPurchaseDto: CreatePurchaseDto) {
     return this.purchaseService.create(createPurchaseDto);
   }
@@ -41,6 +55,10 @@ export class PurchaseController {
   @ApiResponse({
     status: 200,
     description: 'Lista de compras obtenida correctamente',
+  })
+  @ApiUnauthorizedResponse({ description: 'Token no proporcionado o inválido' })
+  @ApiForbiddenResponse({
+    description: 'No tienes permisos para hacer esta consulta',
   })
   findAll() {
     return this.purchaseService.findAll();
@@ -58,6 +76,11 @@ export class PurchaseController {
     status: 200,
     description: 'Compra consultada correctamente',
   })
+  @ApiUnauthorizedResponse({ description: 'Token no proporcionado o inválido' })
+  @ApiForbiddenResponse({
+    description: 'No tienes permisos para hacer esta consulta',
+  })
+  @ApiNotFoundResponse({ description: 'Compra no encontrada' })
   @ApiResponse({ status: 400, description: 'Identificador inválido' })
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.purchaseService.findOne(id);
@@ -75,6 +98,11 @@ export class PurchaseController {
     status: 200,
     description: 'Compra actualizada correctamente',
   })
+  @ApiUnauthorizedResponse({ description: 'Token no proporcionado o inválido' })
+  @ApiForbiddenResponse({
+    description: 'No tienes permisos para efectuar esta actualización',
+  })
+  @ApiNotFoundResponse({ description: 'Compra no encontrada' })
   @ApiResponse({ status: 400, description: 'Datos o identificador inválidos' })
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -95,6 +123,11 @@ export class PurchaseController {
     status: 200,
     description: 'Compra eliminada correctamente',
   })
+  @ApiUnauthorizedResponse({ description: 'Token no proporcionado o inválido' })
+  @ApiForbiddenResponse({
+    description: 'No tienes permisos para efectuar esta eliminación',
+  })
+  @ApiNotFoundResponse({ description: 'Compra no encontrada' })
   @ApiResponse({ status: 400, description: 'Identificador inválido' })
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.purchaseService.remove(id);
