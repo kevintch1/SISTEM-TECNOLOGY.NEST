@@ -5,7 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import type { Request } from 'express';
-import * as jwt from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 import { UserRole } from '../../generated/prisma/client.js';
 import type { AuthTokenPayload } from '../auth.types.js';
 import { getJwtSecret } from '../jwt-secret.js';
