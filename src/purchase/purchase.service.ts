@@ -26,23 +26,42 @@ export class PurchaseService {
     });
   }
 
-  findOne(id: number) {
-    return this.prisma.purchase.findFirst({
+  async findOne(id: number) {
+    const purchase = await this.prisma.purchase.findFirst({
       where: {
         id,
         deletedAt: null,
       },
     });
+
+    if (!purchase) {
+      throw new NotFoundException('La compra no existe');
+    }
+
+    return purchase;
   }
 
-  update(id: number, updatePurchaseDto: UpdatePurchaseDto) {
+  async update(id: number, updatePurchaseDto: UpdatePurchaseDto) {
+    await this.findOne(id);
+
     return this.prisma.purchase.update({
       where: { id },
       data: updatePurchaseDto,
     });
   }
 
-  remove(id: number) {
+  async remove(id: number) {
+    const purchase = await this.prisma.purchase.findFirst({
+      where: {
+        id,
+        deletedAt: null,
+      },
+    });
+
+    if (!purchase) {
+      throw new NotFoundException('La compra no existe');
+    }
+
     return this.prisma.purchase.update({
       where: { id },
       data: { deletedAt: new Date() },
